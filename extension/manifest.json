@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "CodePilot AI",
+  "version": "1.0.0",
+  "description": "AI-Powered LeetCode Coding Assistant",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["*://leetcode.com/problems/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://leetcode.com/problems/*"],
+      "js": ["scripts/dom_extractor.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}

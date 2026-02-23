@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CodePilot AI</title>
+    <style>
+      body {
+        width: 350px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 15px;
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+      }
+      h2 {
+        margin-top: 0;
+        color: #569cd6;
+        border-bottom: 1px solid #333;
+        padding-bottom: 10px;
+      }
+      select,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 1px solid #444;
+        background: #2d2d2d;
+        color: white;
+      }
+      button {
+        background-color: #0e639c;
+        cursor: pointer;
+        font-weight: bold;
+        border: none;
+      }
+      button:hover {
+        background-color: #1177bb;
+      }
+      #response-panel {
+        margin-top: 15px;
+        padding: 10px;
+        background: #000;
+        border-radius: 5px;
+        min-height: 100px;
+        white-space: pre-wrap;
+        font-family: monospace;
+        font-size: 12px;
+        overflow-x: auto;
+        display: none;
+      }
+      .loader {
+        display: none;
+        text-align: center;
+        color: #888;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>CodePilot AI</h2>
+
+    <label for="mode-selector">Select Mode:</label>
+    <select id="mode-selector">
+      <option value="fast">Fast Solution</option>
+      <option value="interview">Interview Mode (Hints Only)</option>
+      <option value="learning">Learning Mode (Step-by-step)</option>
+      <option value="optimal">Optimal Mode</option>
+    </select>
+
+    <button id="generate-btn">Analyze & Solve</button>
+
+    <div id="loading" class="loader">Consulting the LLM... Please wait.</div>
+    <div id="response-panel"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
